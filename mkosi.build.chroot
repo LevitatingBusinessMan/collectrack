@@ -2,8 +2,8 @@
 set -x -e
 
 mkdir -p $DESTDIR/opt/collectrack
+# utilize git archive to produce a clean directory
 git archive --format=tar.gz HEAD | tar -xzC $DESTDIR/opt/collectrack
-#cp -a $SRCDIR/. $DESTDIR/opt/collectrack
 cd $DESTDIR/opt/collectrack
 
 mkdir -p $DESTDIR/etc/systemd/system/
