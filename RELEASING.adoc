@@ -1,4 +1,4 @@
-To release Collectrack, run `rake release x.y.z`.
+To release Collectrack, run `rake release[x.y.z]`.
 Then push the commit and tags to github.
 
 The Github CI will build a draft release with an automatically generated changelog and artifacts.
