@@ -55,6 +55,11 @@ When using `puma` you can configure middleware using `config.ru` and modify the 
 
 There is also a https://build.opensuse.org/package/show/home:Levitating/collectrack[package] available for OpenSUSE.
 
+=== As a systemd Portable Service
+Collect Rack can also be installed as a https://systemd.io/PORTABLE_SERVICES/[portable service], which works on most systemd distributions.
+Automatic updates can be provided via a https://www.man7.org/linux/man-pages/man5/sysupdate.d.5.html[sysupdate.transfer(5)] file.
+See link:docs/portable_service.adoc[docs/portable_service.adoc] for installation and configuration instructions.
+
 === Using a  systemd.service
 Please see the https://build.opensuse.org/projects/home:Levitating/packages/collectrack/files/collectrack.service?expand=1[collectrack.service] shipped with the OpenSUSE package for reference.
 
