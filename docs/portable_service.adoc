@@ -10,7 +10,7 @@ Collectrack can be installed as a https://www.freedesktop.org/software/systemd/m
 You can execute the following install script to install the component.
 
 ```
-curl  https://raw.githubusercontent.com/LevitatingBusinessMan/collectrack/refs/heads/master/scripts/portable-install.sh | sh
+curl  https://raw.githubusercontent.com/LevitatingBusinessMan/collectrack/refs/heads/master/scripts/portable-install.sh | bash
 ```
 
 You can also manually download the `portable.transfer` file and place it at `/etc/sysupdate.collectrack.d`. See the install script for reference.
