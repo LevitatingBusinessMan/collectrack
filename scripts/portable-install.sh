@@ -7,7 +7,7 @@ NC='\033[0m'
 minimum_systemd_version=257
 actual_systemd_version=$(/lib/systemd/systemd --version | head -n1 | cut -d' ' -f 2)
 if [[ $actual_systemd_version -lt $minimum_systemd_version ]]; then
-  echo Error: systemd version $systemd_version is too old. The installer requires at least $minimum_systemd_version.
+  echo Error: systemd version $actual_systemd_version is too old. The installer requires at least $minimum_systemd_version.
   exit 1
 fi
 echo Systemd version: $actual_systemd_version
