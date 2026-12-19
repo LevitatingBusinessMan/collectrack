@@ -1,6 +1,6 @@
 = Systemd Portable Service installation
 
-CollectRack can be installed as a https://systemd.io/PORTABLE_SERVICES/[Portable Service] for use with systemd. This is akin to using an OCI image but it's native to systemd. The current build relies on using OpenSUSE as a base and results in a root filesystem of about 36MB.
+CollectRack can be installed as a https://systemd.io/PORTABLE_SERVICES/[Portable Service] for use with systemd. This is akin to using an OCI image but it's native to systemd. The current build relies on using Fedora 45 as a base and results in a root filesystem of about 35MB compressed.
 
 == Installation
 
@@ -13,7 +13,7 @@ You can execute the following install script to install the component.
 curl  https://raw.githubusercontent.com/LevitatingBusinessMan/collectrack/refs/heads/master/scripts/portable-install.sh | sh
 ```
 
-You can also manually download the `portable.target` file and place it at `/etc/sysupdate.collectrack.d`. See the install script for reference.
+You can also manually download the `portable.transfer` file and place it at `/etc/sysupdate.collectrack.d`. See the install script for reference.
 
 === Manual installation
 
@@ -58,8 +58,8 @@ Per default the service runs with `DynamicUser=yes` but also `Group=collectd`. S
 
 If you keep running into permission issues, you can choose to attach the images with the "trusted" profile via the `-p` flag on `portablectl(1)`.
 
-For the `FLUSH` feature, collectrack needs write access to `/run/collectd.sock`. However, the `default` profile already mounts `/run` as writable.
-The path and permissions for the socket are configured in the `Plugin unixsock` section of `collectd.conf`.
+For the `FLUSH` feature, collectrack needs write access to `/run/collectd.sock`.
+To make collectd create the socket with the `collectd` group set `SocketGroup collectd` in the `unixsock` plugin in `collectd.conf` and make sure it runs with the `CAP_CHOWN` capability.
 
 === Using a unix socket
 Use the following systemd override.
