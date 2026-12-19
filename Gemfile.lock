@@ -123,9 +123,9 @@ PLATFORMS
   x86_64-linux-gnu
 
 DEPENDENCIES
-  bundler (~> 2.6)
   collectd (~> 0.0.15)
   concurrent-ruby (~> 1.3)
+  json (~> 2.18)
   listen (~> 3.9)
   puma (~> 7.1)
   racc (~> 1.8)
@@ -139,6 +139,3 @@ DEPENDENCIES
   slim (~> 5.2)
   stackprof (~> 0.2.27)
   standardrb (~> 1.0)
-
-BUNDLED WITH
-   2.6.7

@@ -1,0 +1,4 @@
+#!/bin/sh
+# remove systemd, not needed in a portable
+set -e
+rpm --erase --nodeps --noscripts systemd systemd-shared systemd-sysusers

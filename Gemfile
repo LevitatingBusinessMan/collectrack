@@ -10,11 +10,12 @@ gem "puma", "~> 7.1"
 
 gem "slim", "~> 5.2"
 
-gem "bundler", "~> 2.6"
-
 gem "collectd", "~> 0.0.15"
 
 gem "concurrent-ruby", "~> 1.3"
+
+# required by rack-session, not part of ruby itself on Fedora
+gem "json", "~> 2.18"
 
 gem "racc", "~> 1.8"
 

@@ -3,13 +3,13 @@ set -x -e
 
 mkdir -p $DESTDIR/opt/collectrack
 # utilize git archive to produce a clean directory
-git archive --format=tar.gz HEAD | tar -xzC $DESTDIR/opt/collectrack
+git archive HEAD | tar -xC $DESTDIR/opt/collectrack
 cd $DESTDIR/opt/collectrack
 
 mkdir -p $DESTDIR/etc/systemd/system/
 cp systemd/collectrack-portable.service $DESTDIR/etc/systemd/system/collectrack.service
 
 bundle config set deployment true
-bundle config set without develpoment
+bundle config set without development
 bundle install
 rm -r vendor/bundle/*/*/cache
