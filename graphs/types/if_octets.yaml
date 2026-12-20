@@ -1,0 +1,4 @@
+---
+title: Network traffic (#{@type_instance || @instance})
+unit: Bytes
+inverted: [rx]

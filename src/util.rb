@@ -19,6 +19,12 @@ class String
   end
 end
 
+class Array
+  def second
+    self[1]
+  end
+end
+
 class Thread::Queue
   def join
     out = []

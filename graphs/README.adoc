@@ -1,0 +1,1 @@
+See link:../docs/typespec.adoc[docs/typespec.adoc]

@@ -1,0 +1,4 @@
+---
+title: Disk traffic (#{@type_instance || @instance})
+unit: Bytes
+inverted: [write]

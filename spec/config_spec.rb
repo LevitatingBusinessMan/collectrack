@@ -59,7 +59,7 @@ RSpec.describe Config, "test config" do
   end
 
   it "has a default plugin directory" do
-    expect(Config.plugin_config_dir).to_not be_nil
+    expect(Config.graph_config_dir).to_not be_nil
   end
 
   it "has a default interval" do

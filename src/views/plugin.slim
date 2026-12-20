@@ -12,9 +12,8 @@ hr
 
 == slim :'partials/settings', layout: nil
 
-- if @plugin.yamls
-  details
-    summary YAML
-    pre#code= "##{@plugin.yaml_path}\n#{File.read(@plugin.yaml_path)}"
-- else
-  p this plugin has no configuration
+- types = @plugin.instances.flat_map(&:files).map(&:type).uniq
+
+details
+  summary YAML
+  pre#code= types.to_h { [it, @plugin.yaml(it)] }.to_yaml(stringify_names: true)

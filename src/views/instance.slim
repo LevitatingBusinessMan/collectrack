@@ -16,3 +16,9 @@ details#files
   ul
     - for file in @instance.files
       li= link(file)
+
+- types = @plugin.instances.flat_map(&:files).map(&:type).uniq
+
+details
+  summary YAML
+  pre#code= types.to_h { [it, @plugin.yaml(it)] }.to_yaml(stringify_names: true)

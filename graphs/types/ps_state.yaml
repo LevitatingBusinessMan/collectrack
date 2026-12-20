@@ -1,0 +1,11 @@
+---
+title: Process states
+unit: Processes
+stacked: true
+order:
+  - running
+  - blocked
+  - paging
+  - stopped
+  - zombies
+  - sleeping

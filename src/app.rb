@@ -12,6 +12,7 @@ require "./src/unixsock"
 require "./src/config/config"
 require "./src/version"
 require "./src/logging"
+require "./src/graph"
 
 # because tilt shadows the VERSION global
 COLLECTRACK_VERSION = VERSION
@@ -94,12 +95,12 @@ get "/:host/:plugin/:instance/graph" do
   @instance = @plugin[params[:instance]]
   n = Integer(params[:n]) rescue nil
   pass if !n
+  graph = @instance.graphs[n] || pass
 
   content_type :png
-  headers "content-disposition" => "filename=\"#{@instance.graph_title(n)}\""
+  headers "content-disposition" => "filename=\"#{graph.title}\""
   expires Config.interval # this doesn't seem to work
-  body = @instance.graph(n, @query) || pass
-  body
+  graph.render(@query)
 end
 
 get "/:host/:plugin/:instance/:file.rrd" do

@@ -1,0 +1,16 @@
+---
+title: CPU-#{@instance} usage
+unit: Jiffies
+stacked: true
+area: true
+colors:
+  idle: "#EEEEEE"
+order:
+  - user
+  - system
+  - wait
+  - steal
+  - interrupt
+  - softirq
+  - nice
+  - idle

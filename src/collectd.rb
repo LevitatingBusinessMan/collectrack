@@ -57,7 +57,7 @@ class Plugin
 
   # given a name like disk-dma-0 returns ["disk", "dma-0"]
   def self.split_dirname dirname
-    /^(?<name>\w+)(?:-(?<variant>.+))?$/.match(dirname).captures
+    dirname.split("-", 2)
   end
 
   def initialize host, name, instances
@@ -81,14 +81,18 @@ class Plugin
   end
   alias_method :has_instance?, :has_key?
 
-  def yamls
-    @yamls || if File.exist? yaml_path
-      @yamls = YAML.load_stream(File.read(yaml_path), filename: yaml_path, symbolize_names: true).map(&:freeze)
-    end
-  end
+  # the yaml for a type, including the overrides of this plugin
+  def yaml type
+    @yaml ||= {}
+    @yaml[type] ||= begin
+      type_path = File.join(Config.graph_config_dir, "types", "#{type}.yaml")
+      plugin_path = File.join(Config.graph_config_dir, "plugins", "#{self}.yaml")
+      options = { symbolize_names: true, freeze: true }
 
-  def yaml_path
-    File.join(Config.plugin_config_dir, "#{self}.yaml")
+      base = YAML.load_file(type_path, **options) if File.exist? type_path
+      override = YAML.load_stream(File.read(plugin_path), filename: plugin_path, **options).find { it[:type] == type } if File.exist? plugin_path
+      { **base, **override }.freeze
+    end
   end
 
   def plugin
@@ -168,5 +172,15 @@ class RRDFile
   def link
     File.join(@instance.link, @name)
   end
+
+  def type
+    chomp.split("-", 2).first
+  end
+
+  def type_instance
+    chomp.split("-", 2).second
+  end
+
+  def graph = Graph.new(@instance, type, [self])
 
 end

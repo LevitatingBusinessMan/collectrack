@@ -1,0 +1,19 @@
+---
+title: Memory usage
+unit: Bytes
+stacked: true
+area: true
+colors:
+  inactive: "#EEEEEE"
+  free: "#EEEEEE"
+order:
+  - slab_recl
+  - slab_unrecl
+  - used
+  - wired
+  - cache
+  - cached
+  - buffered
+  - inactive
+  - free
+hidden: [available]

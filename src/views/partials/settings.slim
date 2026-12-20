@@ -3,7 +3,7 @@ details#settings
   form#settings action=@uri
     p
       label Span:
-      input name="span" placeholder=Graphable::DEFAULT_SPAN value=@query[:span]
+      input name="span" placeholder=Graph::DEFAULT_SPAN value=@query[:span]
     p
       label Refresh interval:
       input#refresh name="refresh" placeholder="none" value=@query[:refresh]
@@ -12,7 +12,7 @@ details#settings
         button.default type="button" onclick="$('#refresh').value = #{Config.interval}" = Config.interval
     p
       label Width:
-      input#width name="width" placeholder=Graphable::DEFAULT_GRAPH_WIDTH value=@query[:width]
+      input#width name="width" placeholder=Graph::DEFAULT_GRAPH_WIDTH value=@query[:width]
       span.defaults
         button.default type="button" onclick="$('#width').value = ''; $('#height').value = ''" default
         button.default type="button" onclick="$('#width').value = 400; $('#height').value = 200; $('#comments').checked = 1" small
@@ -20,12 +20,12 @@ details#settings
         button.default type="button" onclick="$('#width').value = 2000; $('#height').value = 1000; $('#font').value = 16" bigger
     p
       label Height:
-      input#height name="height" placeholder=Graphable::DEFAULT_GRAPH_HEIGHT value=@query[:height]
+      input#height name="height" placeholder=Graph::DEFAULT_GRAPH_HEIGHT value=@query[:height]
     p
       label Aggregation:
       select name="cf"
         ruby:
-          current_cf = @query[:cf] || Graphable::DEFAULT_AGGREGATION
+          current_cf = @query[:cf] || Graph::DEFAULT_AGGREGATION
         option value="min" selected=(current_cf == "min") minimum
         option value="avg" selected=(current_cf == "avg") average
         option value="max" selected=(current_cf == "max") maximum

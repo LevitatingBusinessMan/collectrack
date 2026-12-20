@@ -42,7 +42,7 @@ end
 class Config
   include Logging
 
-  VALID_OPTIONS = [:flush_socket, :collectd_middleware, :collectd_middleware_name, :plugin_config_dir]
+  VALID_OPTIONS = [:flush_socket, :collectd_middleware, :collectd_middleware_name, :graph_config_dir]
 
   def self.load file=(ENV["COLLECTD_CONFIG"] || "/etc/collectd.conf")
     @@parser = CollectdConfigParser.new
@@ -83,8 +83,8 @@ class Config
     self[:base_dir]&.arguments&.first || "/var/lib/collectd"
   end
 
-  def self.plugin_config_dir
-    self[:collect_rack]&.[](:plugin_config_dir)&.arguments&.first || "./plugins"
+  def self.graph_config_dir
+    self[:collect_rack]&.[](:graph_config_dir)&.arguments&.first || "./graphs"
   end
 
   def self.interval

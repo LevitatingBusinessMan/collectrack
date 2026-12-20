@@ -4,17 +4,17 @@ This instructs how to draw one or more graphs per type.
 There may also be an overlayed configuration specific for the plugin.
 
 ```yaml
-# plugins/interface.yaml
+# graphs/plugins/interface.yaml
 ---
 type: if_octets
 title: Traffic
 
-# types/if_octets.yaml
+# graphs/types/if_octets.yaml
 ---
 unit: Bytes
 inverted: [rx]
 
-# types/cpu.yaml
+# graphs/types/cpu.yaml
 ---
 grouped: true
 stacked: true
@@ -42,14 +42,27 @@ Those type or type instances contain either one dataset (ds) named `value` or mu
 For instance, a system may have one `load` plugin, but multiple `cpu` plugin instances (`cpu-0`, `cpu-1` etc).
 The `load` plugin has a single type `load` with multiple datasets (`shortterm`, `midterm` etc.). But the `cpu-x` plugin instances have multiple instances of the `cpu` type (`cpu-idle`, `cpu-wait` etc).
 
+= Naming lines
+
+TODO: This section will explain how type-instances, ds-names and a combination of the two can used to refer to a specific line.
+
+// internally, I will check if the value matches in order:
+// a combination?
+// a ds-name?
+// a type-instance?
+// 
+// and the comparison is done against real lines, not trying to parse
+// the line name on its dashes
+
 = YAML Document SPEC
 Each yaml document describes how to draw one or more graphs for a type.
 
 ==== title: str
 Title for the graph.
 Will be evaluated within the scope of the types class instance.
+The string `"on #{@host}"` is automatically appended.
 
-Default is `"#{@plugin} (#{@instance})"`
+Default is `"#{[@type, @type_instance].compact.join("-")} (#{@instance.fullname}) "`
 
 ==== type: str
 To what type does this document belong.
@@ -59,7 +72,7 @@ This is only used in the plugin level override.
 What unit this data is in.
 Common ones would be "Byte" or "Packet".
 
-This is used for the legend.
+This is used for the vertical label.
 On `DERIVE` and `COUNTER` types `/s` is added.
 
 Default is `nil` (no legend)
@@ -68,26 +81,33 @@ Default is `nil` (no legend)
 If the instances for this type should be graphed together.
 Type instances do not inherently need to be related.
 
-Although the default is `true` this may be subject to change.
+Default is `true` if the type has a single dataset, otherwise `false`.
 
 ==== stacked: bool
 Stack the type instances on top of each other using `:STACK` (see `rrdgraph_graph(1)`).
-Each dataset gets its own stack.
+// Requires that `group` be true.
+
+==== area: bool
+Fill the area under the lines instead of only drawing the lines.
+Best used together with `stacked`.
+
+Default is `false`.
+
+==== colors: {line: str}
+Value should be a hash where the key is the line identifier and value an rrdgraph compatible color code.
+
+==== order: [line]
+An order for lines to be plotted in.
 Requires that `group` be true.
 
-==== colors: {ds: str}
-Value should be a hash where the key is the `ds-name` and value an rrdgraph compatible color code.
-
-==== order: [ds]
-An order for type instances to be plotted in.
-Requires that `group` be true.
-ds-names not included in the list will be appended randomly.
-
-==== inverted: [ds]
-What ds-names or type-instances should be drawn inverted.
+==== inverted: [line]
+What line should be drawn inverted.
 
 ==== skipscale: [ds]
 List of ds-names that need `:skipscale` applied
+
+==== hidden: [line]
+Lines that should not be drawn.
 
 = See also
 - https://collectd.org/documentation/manpages/types.db.html[types.db(5)]
