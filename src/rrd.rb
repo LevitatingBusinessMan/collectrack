@@ -83,7 +83,9 @@ class Graph
 
     max_legend_length = lines.map { it.legend.length }.max
 
-    lines.each_with_index do |line, lineno|
+    # rrdtool stacks upwards, so draw in reverse to have the first line on top
+    args << "--legend-direction=bottomup" if yaml[:stacked]
+    (yaml[:stacked] ? lines.reverse : lines).each_with_index do |line, lineno|
       file = line.file.path
       ds = line.ds
       legend = line.legend.ljust(max_legend_length)

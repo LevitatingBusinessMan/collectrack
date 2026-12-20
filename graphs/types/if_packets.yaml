@@ -1,4 +1,4 @@
 ---
-title: Network packets (#{@type_instance || @instance})
+title: Interface packets
 unit: Packets
 inverted: [rx]

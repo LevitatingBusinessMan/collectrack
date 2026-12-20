@@ -1,0 +1,9 @@
+---
+title: Disk usage
+unit: Bytes
+stacked: true
+area: true
+opts: ["--lower-limit=0", "-M", "--rigid"]
+colors:
+  free: "#EEEEEE"
+order: [free, reserved, used]

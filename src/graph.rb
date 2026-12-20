@@ -17,10 +17,14 @@ class Graph
 
   def yaml = @plugin.yaml(@type)
 
-  def title = "#{yaml[:title]&.then {evalstr(it)} || default_title} on #{@host}"
-
-  def default_title
-    "#{[@type, @type_instance].compact.join("-")} (#{@instance.fullname})"
+  def title
+    title = yaml[:title] || @type
+    if @type_instance
+      title += " (#{@instance}/#{@type_instance})"
+    elsif @instance.name
+      title += " (#{@instance})"
+    end
+    "#{title} on #{@host}"
   end
 
   def lines

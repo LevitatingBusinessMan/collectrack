@@ -1,16 +1,17 @@
 ---
-title: CPU-#{@instance} usage
+title: CPU usage
 unit: Jiffies
 stacked: true
 area: true
+opts: ["--upper-limit=100", "--rigid"]
 colors:
   idle: "#EEEEEE"
 order:
-  - user
-  - system
-  - wait
-  - steal
-  - interrupt
-  - softirq
-  - nice
   - idle
+  - nice
+  - softirq
+  - interrupt
+  - steal
+  - wait
+  - system
+  - user

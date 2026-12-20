@@ -1,0 +1,8 @@
+---
+title: Load
+unit: Load
+order: [shortterm, midterm, longterm]
+legend:
+  shortterm: 1 minute
+  midterm: 5 minutes
+  longterm: 15 minutes

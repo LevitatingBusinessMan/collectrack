@@ -1,6 +1,0 @@
----
-type: if_octets
-title: Interface traffic (#{@instance})
----
-type: if_packets
-title: Interface packets (#{@instance})

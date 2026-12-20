@@ -7,13 +7,13 @@ colors:
   inactive: "#EEEEEE"
   free: "#EEEEEE"
 order:
-  - slab_recl
-  - slab_unrecl
-  - used
-  - wired
-  - cache
-  - cached
-  - buffered
-  - inactive
   - free
+  - inactive
+  - buffered
+  - cached
+  - cache
+  - wired
+  - used
+  - slab_unrecl
+  - slab_recl
 hidden: [available]

@@ -60,10 +60,9 @@ Each yaml document describes how to draw one or more graphs for a type.
 
 ==== title: str
 Title for the graph.
-Will be evaluated within the scope of the types class instance.
-The string `"on #{@host}"` is automatically appended.
+The instance and host are added automatically: `Disk traffic` becomes "Disk traffic (sda) on myhost".
 
-Default is `"#{[@type, @type_instance].compact.join("-")} (#{@instance.fullname})"`
+Default is the name of the type.
 
 ==== type: str
 To what type does this document belong.
@@ -85,8 +84,7 @@ Type instances do not inherently need to be related.
 Default is `true` if the type has a single dataset, otherwise `false`.
 
 ==== stacked: bool
-Stack the type instances on top of each other using `:STACK` (see `rrdgraph_graph(1)`).
-// Requires that `group` be true.
+Stack the type instances on top of each other using `:STACK` (see https://oss.oetiker.ch/rrdtool/doc/rrdgraph_graph.en.html[rrdgraph_graph(1)]).
 
 ==== area: bool
 Fill the area under the lines instead of only drawing the lines.
@@ -97,8 +95,16 @@ Default is `false`.
 ==== colors: {line: str}
 Value should be a hash where the key is the line identifier and value an rrdgraph compatible color code.
 
+==== legend: {line: str}
+Names to show in the legend, for instance `shortterm: 1 minute`.
+
+Default is the type instance or ds-name.
+
+NOTE: Not implemented yet.
+
 ==== order: [line]
-An order for lines to be plotted in.
+The order of the lines, in both the legend and the graph.
+Lines not included come last, sorted by name.
 
 ==== inverted: [line]
 What line should be drawn inverted.
@@ -108,6 +114,9 @@ List of ds-names that need `:skipscale` applied
 
 ==== hidden: [line]
 Lines that should not be drawn.
+
+==== opts: [str]
+Extra options to pass to rrdtool, for instance `--upper-limit=100` (see https://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html[rrdgraph(1)]).
 
 = See also
 - https://collectd.org/documentation/manpages/types.db.html[types.db(5)]

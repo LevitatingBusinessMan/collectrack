@@ -1,0 +1,8 @@
+---
+type: cpu
+title: CPU usage per worker
+opts: []
+order: []
+---
+type: memory
+title: Memory usage per worker

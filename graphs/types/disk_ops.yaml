@@ -1,4 +1,4 @@
 ---
-title: Disk operations (#{@type_instance || @instance})
+title: Disk operations
 unit: Operations
 inverted: [write]

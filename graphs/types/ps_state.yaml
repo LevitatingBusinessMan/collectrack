@@ -2,10 +2,11 @@
 title: Process states
 unit: Processes
 stacked: true
+area: true
 order:
   - running
-  - blocked
-  - paging
-  - stopped
   - zombies
+  - stopped
+  - paging
+  - blocked
   - sleeping

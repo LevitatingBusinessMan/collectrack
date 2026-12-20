@@ -1,0 +1,9 @@
+---
+title: Disk usage percentage
+unit: Percent
+stacked: true
+area: true
+opts: ["--upper-limit=100", "--lower-limit=0", "--rigid"]
+colors:
+  free: "#EEEEEE"
+order: [free, reserved, used]

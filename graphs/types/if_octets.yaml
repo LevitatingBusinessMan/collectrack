@@ -1,4 +1,4 @@
 ---
-title: Network traffic (#{@type_instance || @instance})
+title: Interface traffic
 unit: Bytes
 inverted: [rx]
