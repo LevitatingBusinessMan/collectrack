@@ -44,15 +44,16 @@ The `load` plugin has a single type `load` with multiple datasets (`shortterm`, 
 
 = Naming lines
 
-TODO: This section will explain how type-instances, ds-names and a combination of the two can used to refer to a specific line.
+Each line can be identified using three possible names:
+* type instance - ds
+* ds
+* type instance
 
-// internally, I will check if the value matches in order:
-// a combination?
-// a ds-name?
-// a type-instance?
-// 
-// and the comparison is done against real lines, not trying to parse
-// the line name on its dashes
+or just the ds if there's no type instance.
+
+So `cpu-0/cpu-idle.rrd` carrying the dataset `value` can be referenced as `idle-value`, `idle`, or `value`.
+And `disk-sda/disk_ops.rrd` carrying the dataset `read` (and `write`) can be referenced as `read`.
+And `rack-collectrack/cpu-user-0.rrd` carrying the dataset `value` can be referenced as `user-0-value`, `user-0` or `value`.
 
 = YAML Document SPEC
 Each yaml document describes how to draw one or more graphs for a type.
@@ -62,7 +63,7 @@ Title for the graph.
 Will be evaluated within the scope of the types class instance.
 The string `"on #{@host}"` is automatically appended.
 
-Default is `"#{[@type, @type_instance].compact.join("-")} (#{@instance.fullname}) "`
+Default is `"#{[@type, @type_instance].compact.join("-")} (#{@instance.fullname})"`
 
 ==== type: str
 To what type does this document belong.
@@ -75,7 +76,7 @@ Common ones would be "Byte" or "Packet".
 This is used for the vertical label.
 On `DERIVE` and `COUNTER` types `/s` is added.
 
-Default is `nil` (no legend)
+Default is `nil` (no label)
 
 ==== grouped: bool
 If the instances for this type should be graphed together.
@@ -98,12 +99,11 @@ Value should be a hash where the key is the line identifier and value an rrdgrap
 
 ==== order: [line]
 An order for lines to be plotted in.
-Requires that `group` be true.
 
 ==== inverted: [line]
 What line should be drawn inverted.
 
-==== skipscale: [ds]
+==== skipscale: [line]
 List of ds-names that need `:skipscale` applied
 
 ==== hidden: [line]
