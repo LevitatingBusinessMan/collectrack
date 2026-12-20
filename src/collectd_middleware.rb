@@ -1,5 +1,6 @@
 require "collectd"
 require "rack"
+require "socket"
 
 # For response_time it might be nice to lower the minimum heartbeat
 # rrdtool tune response_time.rrd --heartbeat value:5000
@@ -7,6 +8,8 @@ require "rack"
 class Rack::Collectd
   def initialize(app, instance=:default, interval=10, addr="ff18::efc0:4a42", port=25826)
     @app = app
+    # By default the gem runs the hostname command, which may not be installed
+    Collectd.hostname = Socket.gethostname
     Collectd.add_server(interval, addr, port)
     @stats = Collectd.rack(instance)
     @cmdline = IO.read("/proc/self/cmdline").split("\x00").first
