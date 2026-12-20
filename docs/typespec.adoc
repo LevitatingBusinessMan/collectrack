@@ -11,14 +11,14 @@ title: Traffic
 
 # types/if_octets.yaml
 ---
-unit: Packets
+unit: Bytes
 inverted: [rx]
 
 # types/cpu.yaml
 ---
 grouped: true
 stacked: true
-legend: Jiffies
+unit: Jiffies
 colors:
  idle: '#EEEEEE'
 order:
@@ -64,15 +64,16 @@ On `DERIVE` and `COUNTER` types `/s` is added.
 
 Default is `nil` (no legend)
 
-==== group: bool
+==== grouped: bool
 If the instances for this type should be graphed together.
 Type instances do not inherently need to be related.
 
 Although the default is `true` this may be subject to change.
 
-==== stack: bool
-If the datasets should be drawn using `:STACK` (see `rrdgraph_graph(1)`).
-Requires that `grouped` be true.
+==== stacked: bool
+Stack the type instances on top of each other using `:STACK` (see `rrdgraph_graph(1)`).
+Each dataset gets its own stack.
+Requires that `group` be true.
 
 ==== colors: {ds: str}
 Value should be a hash where the key is the `ds-name` and value an rrdgraph compatible color code.
