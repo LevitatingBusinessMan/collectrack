@@ -7,6 +7,10 @@ require "./src/config/config"
 require "./src/logging"
 require "./src/util"
 
+# don't error when the file is locked
+# no clue what will actually happen
+ENV["RRD_LOCKING"] ||= "none"
+
 class Colors
   Crimson = "#DC143C"
   Coral = "#FF7F50"
@@ -148,13 +152,7 @@ end
 class RRDFile
   include Logging
 
-  def info
-    begin
-      RRD.info path
-    rescue Exception => ex
-      logger.error ex.detailed_message
-    end
-  end
+  def info = RRD.info(path)
 
   def get_dss
     info.keys.map { /^ds\[(\w+)\]/.match(it)&.[] 1 }.select(&:itself).uniq
