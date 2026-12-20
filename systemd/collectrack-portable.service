@@ -10,7 +10,7 @@ Environment=WEB_CONCURRENCY=auto
 ExecStart=/opt/collectrack/bin/puma -e production
 Restart=on-failure
 WatchdogSec=10
-BindReadOnlyPaths=-/etc/collectd.conf /var/lib/collectd -/run/collectd.sock
+BindReadOnlyPaths=-/etc/collectd.conf /var/lib/collectd -/run/collectd.sock -/etc/localtime
 Group=collectd
 CacheDirectory=fontconfig
 RuntimeDirectory=collectrack
