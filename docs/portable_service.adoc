@@ -1,6 +1,6 @@
 = Systemd Portable Service installation
 
-CollectRack can be installed as a https://systemd.io/PORTABLE_SERVICES/[Portable Service] for use with systemd. This is akin to using an OCI image but it's native to systemd. The current build relies on using Fedora 45 as a base and results in a root filesystem of about 35MB compressed.
+CollectRack can be installed as a https://systemd.io/PORTABLE_SERVICES/[Portable Service] for use with systemd. This is akin to using an OCI image but it's native to systemd. The current build relies on using Fedora 45 as a base and results in a root filesystem of about 22MB compressed.
 
 == Installation
 

@@ -1,4 +1,16 @@
 #!/bin/sh
-# remove systemd, not needed in a portable
 set -e
-rpm --erase --nodeps --noscripts systemd systemd-shared systemd-sysusers
+
+# remove some top level packages that were pulled in
+# but aren't needed
+rpm --erase --nodeps --noscripts \
+    systemd systemd-shared systemd-sysusers \
+    bash rubypick readline coreutils grep \
+    ca-certificates fips-provider gnutls libstdc++ \
+    default-fonts-core-sans libsepol lzo libX11-common
+
+# clean up their depende
+dnf autoremove
+
+# on fedora /usr/bin/ruby is a bash script
+ln -sf ruby-mri "$BUILDROOT/usr/bin/ruby"
